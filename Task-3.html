@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Styling and JavaScript</title>
+
+<link rel="stylesheet" href="photo.css">
+</head>
+<body>
+
+<header>
+    <h1>Responsive web page</h1>
+    
+</header>
+
+<!-- Image Carousel -->
+<section class="container">
+    <h2>Image Carousel</h2>
+
+    <div class="carousel">
+        <img id="slider" src="https://picsum.photos/id/1015/800/400" alt="slider">
+
+        <div class="buttons">
+            <button onclick="prevImage()">Previous</button>
+            <button onclick="nextImage()">Next</button>
+        </div>
+    </div>
+</section>
+
+<!-- API Section -->
+<section class="container">
+    <h2>Random Joke API</h2>
+
+    <div class="api-box">
+        <p id="joke">Click the button to load a joke.</p>
+        <button onclick="getJoke()">Get Joke</button>
+    </div>
+</section>
+
+<footer>
+    <p>Task-3 | Responsive Web Development</p>
+</footer>
+
+<script src="photo.js"></script>
+
+</body>
+</html>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#00897b;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.container{
+    width:90%;
+    margin:30px auto;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#00695c;
+}
+
+.carousel{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.carousel img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.buttons{
+    text-align:center;
+    margin-top:15px;
+}
+
+button{
+    background:#00897b;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    margin:5px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#00695c;
+}
+
+.api-box{
+    background:white;
+    padding:20px;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+#joke{
+    margin-bottom:20px;
+    font-size:18px;
+}
+
+footer{
+    background:#00897b;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+
+/* Tablet View */
+@media (max-width:768px){
+
+    header h1{
+        font-size:28px;
+    }
+
+    .carousel img{
+        height:300px;
+    }
+
+    button{
+        width:45%;
+    }
+}
+
+/* Mobile View */
+@media (max-width:480px){
+
+    header h1{
+        font-size:22px;
+    }
+
+    .carousel img{
+        height:200px;
+    }
+
+    button{
+        width:100%;
+    }
+
+    #joke{
+        font-size:16px;
+    }
+}
+
+// Image Carousel
+
+const images = [
+    "https://picsum.photos/id/1015/800/400",
+    "https://picsum.photos/id/1016/800/400",
+    "https://picsum.photos/id/1018/800/400",
+    "https://picsum.photos/id/1020/800/400"
+];
+
+let current = 0;
+
+function nextImage() {
+    current++;
+
+    if (current >= images.length) {
+        current = 0;
+    }
+
+    document.getElementById("slider").src = images[current];
+}
+
+function prevImage() {
+    current--;
+
+    if (current < 0) {
+        current = images.length - 1;
+    }
+
+    document.getElementById("slider").src = images[current];
+}
+
+// No Auto Slide Code Here
+
+
+// Fetch Joke API
+
+async function getJoke() {
+    try {
+        const response = await fetch(
+            "https://official-joke-api.appspot.com/random_joke"
+        );
+
+        const data = await response.json();
+
+        document.getElementById("joke").innerHTML =
+            data.setup + "<br><br>" + data.punchline;
+
+    } catch (error) {
+        document.getElementById("joke").innerText =
+            "Failed to load joke.";
+    }
+}
